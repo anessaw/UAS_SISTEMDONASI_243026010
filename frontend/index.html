@@ -137,9 +137,17 @@
         <div class="form-grid">
           <div class="full"><label>Nama</label><input name="name" placeholder="Nama lengkap" required></div>
           <div class="full"><label>Email</label><input name="email" type="email" placeholder="email@gmail.com" required></div>
-          <div><label>Password</label><input name="password" type="password" placeholder="Password123!" required></div>
-          <div><label>No. Telepon</label><input name="phone" placeholder="08xxxxxxxxxx"></div>
-          <div class="full"><label>Alamat</label><textarea name="address" placeholder="Alamat"></textarea></div>
+          <div>
+            <div>
+              <label>Password</label>
+                <div class="input-wrap">
+                  <input name="password" type="password" placeholder="Masukkan kata sandi" required>
+                  <button type="button" data-toggle-password>
+                    <i class="fa-regular fa-eye-slash"></i>
+                  </button>
+                </div>
+          <div><label>No. Telepon</label><input name="phone" placeholder="08xxxxxxxxxx" required></div>
+          <div class="full"><label>Alamat</label><textarea name="address" placeholder="Alamat" required></textarea></div>
         </div>
         <button class="btn btn-primary" type="submit"><i class="fa-solid fa-user-plus"></i> Buat Akun</button>
       </form>

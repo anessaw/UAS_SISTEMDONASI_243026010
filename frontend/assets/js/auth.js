@@ -225,4 +225,13 @@ document.addEventListener('DOMContentLoaded', () => {
   clearLoginForm();
 });
 
+qsa('[data-toggle-password]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const input = btn.previousElementSibling; 
+    const icon = btn.querySelector('i');
+    input.type = input.type === 'password' ? 'text' : 'password';
+    icon.className = input.type === 'password' ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+  });
+});
+
 updateRoleInfo();

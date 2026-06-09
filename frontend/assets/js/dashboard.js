@@ -45,6 +45,7 @@ const menus = {
     ['dashboard', 'fa-chart-line', 'Dashboard'],
     ['programs', 'fa-seedling', 'Program Bantuan'],
     ['history', 'fa-receipt', 'Riwayat Donasi Saya'],
+    ['reports', 'fa-images', 'Laporan Dampak'],
     ['profile', 'fa-id-card', 'Profile']
   ]
 };
@@ -356,6 +357,8 @@ function renderDateFilter(label = 'Filter tanggal', page = state.currentPage) {
       <input
         id="startDate"
         type="date"
+        min="2000-01-01"
+        max="2099-12-31"
         value="${escapeHTML(filter.start_date)}"
         aria-label="Pilih tanggal"
       >
@@ -705,8 +708,8 @@ function openProgramForm(id = null) {
           <div class="full"><label>Deskripsi</label><textarea name="description" required>${escapeHTML(program?.description || '')}</textarea></div>
           <div><label>Target Donasi</label><input name="target_amount" type="number" min="1" step="1" onwheel="this.blur()" value="${program?.target_amount || ''}" required></div>
           <div><label>Lokasi</label><input name="location" value="${escapeHTML(program?.location || '')}" required></div>
-          <div><label>Tanggal Mulai</label><input name="start_date" type="date" value="${String(program?.start_date || '').slice(0,10)}" required></div>
-          <div><label>Tanggal Selesai</label><input name="end_date" type="date" value="${String(program?.end_date || '').slice(0,10)}" required></div>
+          <div><label>Tanggal Mulai</label><input name="start_date" type="date" min="2000-01-01" max="2099-12-31" value="${String(program?.start_date || '').slice(0,10)}" required></div>
+          <div><label>Tanggal Selesai</label><input name="end_date" type="date" min="2000-01-01" max="2099-12-31" value="${String(program?.end_date || '').slice(0,10)}" required></div>
           <div class="full"><label>Upload Foto Program</label><input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></div>
           <div class="full"><label>Atau URL Foto</label><input name="photo_url" value="${escapeHTML(program?.photo_url || '')}" placeholder="https://..."></div>
         </div>
@@ -1020,7 +1023,7 @@ function openReportForm(id = null) {
         <div class="form-grid">
           <div class="full"><label>Program</label><select name="program_id" required>${options}</select></div>
           <div class="full"><label>Judul</label><input name="title" value="${escapeHTML(report?.title || '')}" required></div>
-          <div class="full"><label>Tanggal Kegiatan</label><input name="activity_date" type="date" value="${dateOnly(report?.activity_date || report?.created_at || '')}" required></div>
+          <div class="full"><label>Tanggal Kegiatan</label><input name="activity_date" type="date" min="2000-01-01" max="2099-12-31" value="${dateOnly(report?.activity_date || report?.created_at || '')}" required></div>
           <div class="full"><label>Deskripsi</label><textarea name="description" required>${escapeHTML(report?.description || '')}</textarea></div>
           <div class="full"><label>Upload Foto Laporan</label><input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></div>
           <div class="full"><label>Atau URL Foto</label><input name="photo_url" value="${escapeHTML(report?.photo_url || '')}"></div>
@@ -1133,7 +1136,7 @@ function openFinancialForm(id = null) {
         <div class="form-grid">
           <div class="full"><label>Program</label><select name="program_id" required>${options}</select></div>
           <div><label>Total Pengeluaran</label><input name="total_expense" type="number" min="0" step="1" onwheel="this.blur()" value="${item?.total_expense || ''}" required></div>
-          <div class="full"><label>Tanggal Laporan</label><input name="report_date" type="date" value="${String(item?.report_date || '').slice(0,10)}" required></div>
+          <div class="full"><label>Tanggal Laporan</label><input name="report_date" type="date" min="2000-01-01" max="2099-12-31" value="${String(item?.report_date || '').slice(0,10)}" required></div>
           <div class="full"><label>Deskripsi</label><textarea name="description" required>${escapeHTML(item?.description || '')}</textarea></div>
         </div>
         <div class="confirm-actions">

@@ -2556,3 +2556,20 @@ input[type="password"]::-ms-clear {
     min-height: 72px !important;
   }
 }
+
+.input-wrap {
+  display: flex;
+  align-items: center; /* Vertikal rata tengah */
+  gap: 8px; /* jarak antara input dan tombol */
+  position: relative;
+}
+
+.input-wrap input {
+  flex: 1; /* agar input mengambil space yang tersedia */
+}
+
+.input-wrap button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}

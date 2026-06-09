@@ -45,6 +45,7 @@ Sistem ini memiliki 3 role pengguna, yaitu Koordinator, Relawan, dan Donatur.
 ### Donatur
 
 * Melihat program bantuan.
+* Melihat laporan dampak.
 * Melakukan donasi.
 * Melihat riwayat donasi pribadi.
 * Export riwayat donasi ke CSV.
@@ -201,8 +202,6 @@ File berisi screenshot prompt AI dalam format PDF.
 ## Catatan
 
 Repository ini berisi project web lengkap, yaitu frontend, backend, export database SQL, dokumentasi singkat, dan folder prompt AI.
-
-Repository GitHub wajib diset public agar dapat diakses oleh dosen penguji.
 
 ---
 

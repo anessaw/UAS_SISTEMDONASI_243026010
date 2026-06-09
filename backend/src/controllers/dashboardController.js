@@ -36,6 +36,24 @@ async function getDashboard(req, res, next) {
     const dateClause = dr.where.length ? ' AND ' + dr.where.join(' AND ') : '';
     const donationParams = [...dr.params, ...ownParams];
 
+    const hasDateFilter = Boolean(start_date);
+
+const programDateClause = hasDateFilter
+  ? 'WHERE p.start_date <= ? AND p.end_date >= ?'
+  : '';
+
+const programDateParams = hasDateFilter
+  ? [start_date, start_date]
+  : [];
+
+const reportDateClause = hasDateFilter
+  ? 'WHERE DATE(COALESCE(r.activity_date, r.created_at)) = ?'
+  : '';
+
+const reportDateParams = hasDateFilter
+  ? [start_date]
+  : [];
+
     const [totals] = await pool.execute(`
   SELECT
     COALESCE(SUM(CASE WHEN d.status = 'success' THEN d.amount ELSE 0 END), 0) AS donasi_berhasil,
@@ -66,15 +84,16 @@ async function getDashboard(req, res, next) {
     `, donationParams);
 
     const [programRows] = await pool.execute(`
-      SELECT p.id, p.name, p.description, p.location, p.photo_url, p.start_date, p.end_date,
-        p.target_amount, p.collected_amount, u.name AS created_by_name,
-        ROUND((p.collected_amount / NULLIF(p.target_amount,0)) * 100, 1) AS progress_percent,
-        CASE WHEN p.collected_amount >= p.target_amount THEN 1 ELSE 0 END AS is_fully_funded
-      FROM programs p
-      LEFT JOIN users u ON u.id = p.created_by
-      ORDER BY p.created_at DESC
-      LIMIT 12
-    `);
+  SELECT p.id, p.name, p.description, p.location, p.photo_url, p.start_date, p.end_date,
+    p.target_amount, p.collected_amount, u.name AS created_by_name,
+    ROUND((p.collected_amount / NULLIF(p.target_amount,0)) * 100, 1) AS progress_percent,
+    CASE WHEN p.collected_amount >= p.target_amount THEN 1 ELSE 0 END AS is_fully_funded
+  FROM programs p
+  LEFT JOIN users u ON u.id = p.created_by
+  ${programDateClause}
+  ORDER BY p.created_at DESC
+  LIMIT 12
+`, programDateParams);
 
     const fr = financialRange(start_date);
     const [financeTrend] = await pool.execute(`
@@ -88,11 +107,12 @@ async function getDashboard(req, res, next) {
     `, fr.params);
 
     const [programFunding] = await pool.execute(`
-      SELECT p.name AS label, p.target_amount AS target, p.collected_amount AS collected
-      FROM programs p
-      ORDER BY p.collected_amount DESC
-      LIMIT 6
-    `);
+  SELECT p.name AS label, p.target_amount AS target, p.collected_amount AS collected
+  FROM programs p
+  ${programDateClause}
+  ORDER BY p.collected_amount DESC
+  LIMIT 6
+`, programDateParams);
 
     const [latestDonations] = await pool.execute(`
       SELECT d.id, d.transaction_code, d.amount, d.payment_method, d.status, d.donated_at,
@@ -106,22 +126,33 @@ async function getDashboard(req, res, next) {
     `, donationParams);
 
     const [reports] = await pool.execute(`
-      SELECT r.id, r.title, r.description, r.photo_url, r.created_at,
-        p.name AS program_name, u.name AS created_by_name
-      FROM reports r
-      JOIN programs p ON p.id = r.program_id
-      LEFT JOIN users u ON u.id = r.created_by
-      ORDER BY r.created_at DESC
-      LIMIT 5
-    `);
+  SELECT r.id, r.title, r.description, r.photo_url, r.created_at,
+    p.name AS program_name, u.name AS created_by_name
+  FROM reports r
+  JOIN programs p ON p.id = r.program_id
+  LEFT JOIN users u ON u.id = r.created_by
+  ${reportDateClause}
+  ORDER BY r.created_at DESC
+  LIMIT 5
+`, reportDateParams);
 
     const [counts] = await pool.execute(`
-      SELECT
-        (SELECT COUNT(*) FROM programs) AS total_programs,
-        (SELECT COUNT(*) FROM users WHERE role='Donatur') AS active_donors,
-        (SELECT COUNT(*) FROM users WHERE role='Relawan') AS volunteers,
-        (SELECT COUNT(*) FROM reports) AS impact_reports
-    `);
+  SELECT
+    (
+      SELECT COUNT(*)
+      FROM programs p
+      ${programDateClause}
+    ) AS total_programs,
+
+    (SELECT COUNT(*) FROM users WHERE role='Donatur') AS active_donors,
+    (SELECT COUNT(*) FROM users WHERE role='Relawan') AS volunteers,
+
+    (
+      SELECT COUNT(*)
+      FROM reports r
+      ${reportDateClause}
+    ) AS impact_reports
+`, [...programDateParams, ...reportDateParams]);
 
     res.json({
       success: true,
