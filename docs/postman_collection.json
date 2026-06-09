@@ -1,0 +1,567 @@
+{
+  "info": {
+    "name": "Sistem Donasi NGO API Revisi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "program_id",
+      "value": "1"
+    },
+    {
+      "key": "donation_id",
+      "value": "1"
+    },
+    {
+      "key": "report_id",
+      "value": "1"
+    },
+    {
+      "key": "financial_id",
+      "value": "1"
+    },
+    {
+      "key": "user_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login Koordinator",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) {",
+                  "  pm.collectionVariables.set('token', json.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"vanessa@gmail.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"Koordinator\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Relawan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) {",
+                  "  pm.collectionVariables.set('token', json.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"zevan@gmail.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"Relawan\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Donatur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) {",
+                  "  pm.collectionVariables.set('token', json.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rafael@gmail.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"Donatur\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Relawan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Relawan Baru\",\n  \"email\": \"relawanbaru@gmail.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"Relawan\",\n  \"phone\": \"081234567890\",\n  \"address\": \"Purwokerto\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/dashboard?start_date=2025-01-01&end_date=2025-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Programs",
+      "item": [
+        {
+          "name": "List Programs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/programs"
+          }
+        },
+        {
+          "name": "Create Program",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/programs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Program Bantuan Baru\",\n  \"description\": \"Program bantuan untuk kebutuhan masyarakat yang membutuhkan.\",\n  \"target_amount\": 25000000,\n  \"location\": \"Purwokerto\",\n  \"photo_url\": \"https://images.unsplash.com/photo-1593113598332-cd59a93f7d0d?auto=format&fit=crop&w=1200&q=80\",\n  \"start_date\": \"2025-06-01\",\n  \"end_date\": \"2025-12-31\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Program",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/programs/{{program_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Program Bantuan Diperbarui\",\n  \"description\": \"Deskripsi program bantuan sudah diperbarui.\",\n  \"target_amount\": 30000000,\n  \"location\": \"Banyumas\",\n  \"photo_url\": \"https://images.unsplash.com/photo-1593113598332-cd59a93f7d0d?auto=format&fit=crop&w=1200&q=80\",\n  \"start_date\": \"2025-06-01\",\n  \"end_date\": \"2025-12-31\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Program",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/programs/{{program_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Donations",
+      "item": [
+        {
+          "name": "List Donations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/donations"
+          }
+        },
+        {
+          "name": "Create Donation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/donations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"program_id\": 1,\n  \"amount\": 100000,\n  \"payment_method\": \"Transfer Bank\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Donation Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/donations/{{donation_id}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"success\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Donation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/donations/{{donation_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "List Reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/reports"
+          }
+        },
+        {
+          "name": "Create Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/reports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"program_id\": 4,\n  \"title\": \"Laporan Dampak Program\",\n  \"description\": \"Kegiatan bantuan sudah dilaksanakan dan terdokumentasi dengan baik.\",\n  \"activity_date\": \"2025-05-31\",\n  \"photo_url\": \"https://images.unsplash.com/photo-1593113598332-cd59a93f7d0d?auto=format&fit=crop&w=1200&q=80\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Report",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/reports/{{report_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"program_id\": 4,\n  \"title\": \"Laporan Dampak Diperbarui\",\n  \"description\": \"Deskripsi laporan dampak sudah diperbarui.\",\n  \"activity_date\": \"2025-05-31\",\n  \"photo_url\": \"https://images.unsplash.com/photo-1593113598332-cd59a93f7d0d?auto=format&fit=crop&w=1200&q=80\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Report",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/reports/{{report_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Financial Reports",
+      "item": [
+        {
+          "name": "List Financial Reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/financial-reports"
+          }
+        },
+        {
+          "name": "Create Financial Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/financial-reports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"program_id\": 4,\n  \"total_expense\": 5000000,\n  \"report_date\": \"2025-05-31\",\n  \"description\": \"Pengeluaran untuk kebutuhan pelaksanaan program bantuan.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Financial Report",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/financial-reports/{{financial_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"program_id\": 4,\n  \"total_expense\": 6000000,\n  \"report_date\": \"2025-05-31\",\n  \"description\": \"Pengeluaran laporan keuangan sudah diperbarui.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Financial Report",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/financial-reports/{{financial_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/users"
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"User Baru\",\n  \"email\": \"userbaru@gmail.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"Donatur\",\n  \"phone\": \"081234567891\",\n  \"address\": \"Purwokerto\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/users/{{user_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"User Diperbarui\",\n  \"email\": \"userupdate@gmail.com\",\n  \"password\": \"\",\n  \"role\": \"Donatur\",\n  \"phone\": \"081234567891\",\n  \"address\": \"Banyumas\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/users/{{user_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "item": [
+        {
+          "name": "Export Donations CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/export/donations.csv?start_date=2025-01-01&end_date=2025-12-31"
+          }
+        }
+      ]
+    }
+  ]
+}

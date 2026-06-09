@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk | Sistem Pengelolaan Donasi & Laporan Keuangan NGO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=120">
+</head>
+<body class="login-body login-v9">
+  <main class="login-shell">
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="brand login-brand">
+          <img src="assets/img/logo.svg" alt="Logo CareConnect">
+          <div>
+            <div class="brand-title">Sistem Donasi & <span>Keuangan NGO</span></div>
+            <div class="brand-subtitle">Bersama, kita berbagi harapan</div>
+          </div>
+        </div>
+
+        <header class="login-copy">
+          <h1>Masuk ke Akun</h1>
+          <p class="subtitle">Kelola donasi, program bantuan, dan laporan keuangan dengan transparan.</p>
+        </header>
+
+       <form id="loginForm" class="login-form" autocomplete="off">
+          <div id="authAlert" class="auth-alert hidden"></div>
+
+          <div class="field-group">
+            <label for="email">Email</label>
+            <div class="input-wrap">
+              <span class="icon"><i class="fa-regular fa-envelope"></i></span>
+              <input id="email" name="email" type="email" placeholder="contoh@email.com" autocomplete="off" required>            
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="password">Kata Sandi</label>
+            <div class="input-wrap">
+              <span class="icon"><i class="fa-solid fa-lock"></i></span>
+              <input id="password" name="password" type="password" placeholder="Masukkan kata sandi Anda" autocomplete="new-password" required>
+              <button class="right-icon" id="togglePassword" type="button" aria-label="Tampilkan kata sandi">
+                <i class="fa-regular fa-eye-slash"></i>
+              </button>
+            </div>
+            <!-- <div class="password-row"><a href="#" id="fillDemo">Isi akun demo</a></div> -->
+          </div>
+
+          <div class="field-group">
+            <label>Pilih peran Anda</label>
+            <div class="role-grid" id="roleGrid">
+              <button class="role-card active" type="button" data-role="Koordinator">
+                <span class="role-check">✓</span>
+                <span class="role-icon"><i class="fa-solid fa-user-gear"></i></span>
+                <span class="role-meta"><span class="role-title">Koordinator</span><span class="role-desc">Kelola semua data.</span></span>
+              </button>
+              <button class="role-card" type="button" data-role="Relawan">
+                <span class="role-check">✓</span>
+                <span class="role-icon"><i class="fa-solid fa-people-carry-box"></i></span>
+                <span class="role-meta"><span class="role-title">Relawan</span><span class="role-desc">Catat kegiatan.</span></span>
+              </button>
+              <button class="role-card" type="button" data-role="Donatur">
+                <span class="role-check">✓</span>
+                <span class="role-icon"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+                <span class="role-meta"><span class="role-title">Donatur</span><span class="role-desc">Donasi program.</span></span>
+              </button>
+            </div>
+            <div class="role-info" id="roleInfo">
+              <div class="role-info-icon"><i class="fa-solid fa-user-gear"></i></div>
+              <div>
+                <strong>Koordinator</strong>
+                <p>Mengelola program bantuan, donasi, laporan keuangan, laporan dampak, dan export CSV semua riwayat.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary login-action" type="submit">
+            <i class="fa-solid fa-lock"></i> Masuk
+          </button>
+          <div class="divider">atau</div>
+          <button class="btn btn-outline login-action" type="button" id="openRegister">
+            <i class="fa-solid fa-user-plus"></i> Daftar
+          </button>
+        </form>
+
+      </div>
+    </section>
+
+    <section class="hero-panel login-hero-v9" aria-label="Foto kegiatan donasi">
+      <div class="hero-photo-grid">
+        <div class="hero-photo-card hero-main-photo" aria-label="Relawan menyalurkan bantuan sosial"></div>
+        <div class="hero-photo-card hero-side-photo one" aria-label="Kegiatan relawan sosial"></div>
+        <div class="hero-photo-card hero-side-photo two" aria-label="Anak penerima manfaat bantuan"></div>
+      </div>
+      <div class="hero-copy-box">
+        <span class="hero-chip">Platform Donasi Sosial</span>
+        <h2>Sistem Pengelolaan Donasi &<br>Laporan Keuangan NGO</h2>
+        <p>Transparan, akuntabel, dan berdampak untuk memantau program bantuan, realisasi anggaran, serta riwayat donasi.</p>
+        <div class="hero-feature-bar">
+          <div><i class="fa-solid fa-shield-heart"></i><span>Transparan</span></div>
+          <div><i class="fa-solid fa-chart-column"></i><span>Akuntabel</span></div>
+          <div><i class="fa-solid fa-people-group"></i><span>Berdampak</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="registerModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Daftar Akun</h2>
+        <button class="icon-btn" type="button" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="registerForm" class="modal-body">
+        <div id="registerAlert" class="auth-alert hidden"></div>
+
+        <div class="field-group">
+          <label>Pilih role register</label>
+          <div class="register-role-grid" id="registerRoleGrid">
+            <button class="role-card active" type="button" data-register-role="Donatur">
+              <span class="role-check">✓</span>
+              <span class="role-icon"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+              <span class="role-meta"><span class="role-title">Donatur</span><span class="role-desc">Memberi donasi.</span></span>
+            </button>
+            <button class="role-card" type="button" data-register-role="Relawan">
+              <span class="role-check">✓</span>
+              <span class="role-icon"><i class="fa-solid fa-people-carry-box"></i></span>
+              <span class="role-meta"><span class="role-title">Relawan</span><span class="role-desc">Membuat laporan kegiatan.</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="full"><label>Nama</label><input name="name" placeholder="Nama lengkap" required></div>
+          <div class="full"><label>Email</label><input name="email" type="email" placeholder="email@gmail.com" required></div>
+          <div><label>Password</label><input name="password" type="password" placeholder="Password123!" required></div>
+          <div><label>No. Telepon</label><input name="phone" placeholder="08xxxxxxxxxx"></div>
+          <div class="full"><label>Alamat</label><textarea name="address" placeholder="Alamat"></textarea></div>
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-user-plus"></i> Buat Akun</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastRoot"></div>
+  <script src="assets/js/auth.js?v=120"></script>
+</body>
+</html>
